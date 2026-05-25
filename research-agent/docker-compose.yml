@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: research_agent_api
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      TAVILY_API_KEY: ${TAVILY_API_KEY}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+    volumes:
+      - ./src:/app/src
+    command: uvicorn src.api.app:app --host 0.0.0.0 --port 8000 --reload
